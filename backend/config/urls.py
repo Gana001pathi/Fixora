@@ -18,6 +18,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+admin.site.site_header = "FIXORA Administration"
+admin.site.site_title = "FIXORA"
+admin.site.index_title = "FIXORA Administration"
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/dashboard/", include("dashboard.urls")),

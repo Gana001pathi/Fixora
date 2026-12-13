@@ -26,7 +26,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get("DEBUG", os.environ.get("DJANGO_DEBUG", "true")).strip().casefold() in {
+DEBUG = os.environ.get(
+    "DEBUG",
+    os.environ.get("DJANGO_DEBUG", "false"),
+).strip().casefold() in {
     "1",
     "true",
     "yes",
@@ -42,10 +45,20 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = [
     "fixora-ebm1.vercel.app",
     "fixora-ebm1-git-main-ganapathi707t-8035s-projects.vercel.app",
+    "fixora-ebm1-q85qeeg9a-ganapathi707t-8035s-projects.vercel.app",
+    "fixora-1-w6k1.onrender.com",
     "localhost",
     "127.0.0.1",
     "backend",
 ]
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in os.environ.get("ALLOWED_HOSTS", "").split(",")
+    if host.strip() and host.strip() not in ALLOWED_HOSTS
+)
+render_external_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if render_external_hostname and render_external_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_external_hostname)
 
 # Application definition
 
@@ -171,28 +184,32 @@ STORAGES = {
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
-    for origin in os.environ.get(
-        "CORS_ALLOWED_ORIGINS",
-        "https://fixora-liard.vercel.app,http://localhost:5173,http://127.0.0.1:5173",
-    ).split(",")
+    for origin in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
     if origin.strip()
 ]
+for origin in (
+    "https://fixora-ebm1.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+):
+    if origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(origin)
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [
+    "https://fixora-1-w6k1.onrender.com",
+]
+CSRF_TRUSTED_ORIGINS.extend(
     origin.strip()
     for origin in os.environ.get(
         "CSRF_TRUSTED_ORIGINS",
         ",".join(CORS_ALLOWED_ORIGINS),
     ).split(",")
-    if origin.strip()
-]
+    if origin.strip() and origin.strip() not in CSRF_TRUSTED_ORIGINS
+)
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG

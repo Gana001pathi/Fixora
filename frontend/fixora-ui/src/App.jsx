@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import InvoiceDocument from "./InvoiceDocument.jsx";
 import { apiFetch } from "./api.js";
+import Dashboard from "./Dashboard.jsx";
 
 const appliances = [
   { icon: "❄️", name: "Air Conditioner", detail: "AC service & repair" },
@@ -43,7 +44,7 @@ function formatCurrency(value) {
   }).format(Number(value));
 }
 
-function App() {
+function FixoraSite() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -340,7 +341,8 @@ async function markNotificationRead(notificationId) {
           <a href="#appliances">Appliances</a>
           <a href="#services">Our Services</a>
           <a href="#booking">Book a Repair</a>
-          <a href="/technician-dashboard">Technician sign-in</a>
+          <a href="/technician-portal">Technician sign-in</a>
+          <a href="/technician-dashboard">Admin dashboard</a>
         </nav>
 
         <a className="nav-cta" href="#booking">
@@ -913,6 +915,16 @@ async function markNotificationRead(notificationId) {
       </footer>
     </div>
   );
+}
+
+function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isDashboard =
+    currentPath === "/technician-dashboard" ||
+    currentPath === "/dashboard" ||
+    window.location.hash === "#dashboard";
+
+  return isDashboard ? <Dashboard /> : <FixoraSite />;
 }
 
 export default App;

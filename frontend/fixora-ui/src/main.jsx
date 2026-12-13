@@ -6,7 +6,7 @@ import AdminDashboard from './AdminDashboard.jsx'
 import TechnicianDashboard from './TechnicianDashboard.jsx'
 
 const isAdminDashboard = window.location.pathname.replace(/\/+$/, '') === '/admin-dashboard'
-const isTechnicianDashboard = window.location.pathname.replace(/\/+$/, '') === '/technician-dashboard'
+const isTechnicianDashboard = window.location.pathname.replace(/\/+$/, '') === '/technician-portal'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
