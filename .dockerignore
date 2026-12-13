@@ -1,0 +1,12 @@
+.git
+**/.env
+**/.env.*
+!**/.env.example
+backend/.venv
+backend/venv
+backend/__pycache__
+backend/*.sqlite3
+backend/staticfiles
+backend/media
+frontend/fixora-ui/node_modules
+frontend/fixora-ui/dist
